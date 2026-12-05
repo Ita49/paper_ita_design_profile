@@ -8,12 +8,12 @@ this file currently reconstructs the schedule from what is already published.
 **Hard rules (same as all posts):** never name the NGO or any organisation; no em dashes;
 don't over-share internal/sensitive detail. See `.claude/skills/blog-update/SKILL.md`.
 
-- **Cadence:** WEEKLY from December 2026 (Fridays, matching the Friday reminder). It was roughly biweekly before this. If a week is skipped, shift the dates below rather than doubling up.
+- **Cadence:** roughly biweekly (see published dates below).
 - **Source repo for the actual work:** `github.com/Ita49/heartsandmind` (cloned locally at
   `~/Documents/heartsandmind`). `JOURNAL.md` is the dated change log; the Mermaid flows file
   (`HeartsAndMind_V4S_VolunteerFlows_Mermaid.md`) holds the real end-to-end flows. Pull post
   material from there. **Never name the org in a post** (repo/org name is "Hearts and Mind").
-- **Last reconciled against live Sanity:** 2026-11-29. Dates in the Upcoming table were reset to a weekly cadence on 2026-12-05.
+- **Last reconciled against live Sanity:** 2026-11-29.
 
 ---
 
@@ -34,10 +34,8 @@ don't over-share internal/sensitive detail. See `.claude/skills/blog-update/SKIL
 
 | # | Target date | Working title | Status |
 |---|---|---|---|
-| Test post (one-off) | ~2026-12-11 | Where an NGO's Story Starts: From Spreadsheets to One Record Per Person | ✍️ Drafted as a Sanity draft via `scripts/publish-ngo-short-01.py`. One-off companion to the first short video (YouTube), NOT a numbered week. The video is added after it is on YouTube and the videoEmbed block is deployed. We repeat this only once the video process is consistent |
-| Week 8 | ~2026-12-18 | A Cancellation Is a Decision, Not a Gap | ✍️ Drafted, HELD — source Mermaid Flow 7 (Cancellation & Reassignment). Run `scripts/publish-ngo-week8.py` on/after the date (final sign-off first; update `PUBLISHED_AT` in the script, which still says 2026-12-13), then notify subscribers |
-| Week 9 | ~2026-12-25 | _TBD_ | Candidate: student exit/transition (Mermaid Flow 6 — omit the shared-password detail as internal/sensitive). Christmas Day: likely shift to 2026-12-24 or 2027-01-01 |
-| Week 10+ | weekly after that | _TBD_ | Topics still to be chosen. Keep one topic per post. Possible: weekly volunteer hours, screening documents, onboarding checklist, donor flow |
+| Week 8 | ~2026-12-13 | A Cancellation Is a Decision, Not a Gap | ✍️ Drafted, HELD — source Mermaid Flow 7 (Cancellation & Reassignment). Run `scripts/publish-ngo-week8.py` on/after the date (final sign-off first), then notify subscribers |
+| Week 9+ | ~2026-12-27 | _TBD_ | Candidate: student exit/transition (Mermaid Flow 6 — omit the shared-password detail as internal/sensitive) |
 
 ---
 
