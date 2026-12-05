@@ -2635,3 +2635,30 @@ img {
   color: var(--color-text-secondary);
   line-height: var(--lh-snug, 1.5);
 }
+
+
+/* Embedded YouTube video inside a blog post (16:9) */
+.blog-video {
+  margin: var(--space-7) 0;
+}
+.blog-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+}
+.blog-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.blog-video figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--text-sm, 0.9rem);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
