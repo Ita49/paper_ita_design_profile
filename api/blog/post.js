@@ -11,6 +11,13 @@ function formatDate(iso) {
   });
 }
 
+// Extracts the 11-character video id from watch, youtu.be, shorts or embed links.
+function youtubeId(url) {
+  if (typeof url !== 'string') return null;
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
 const portableTextComponents = {
   types: {
     image: ({ value }) => {
@@ -31,6 +38,17 @@ const portableTextComponents = {
           )
           .join('')}
       </div>`;
+    },
+    videoEmbed: ({ value }) => {
+      const id = youtubeId(value && value.url);
+      if (!id) return '';
+      const caption = value.caption ? `<figcaption>${escapeHtml(value.caption)}</figcaption>` : '';
+      return `<figure class="blog-video">
+        <div class="blog-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${escapeHtml(value.caption || 'Video')}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        ${caption}
+      </figure>`;
     },
     visualFlow: ({ value }) => {
       const steps = Array.isArray(value.steps) ? value.steps : [];
