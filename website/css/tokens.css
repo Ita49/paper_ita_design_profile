@@ -56,8 +56,9 @@
 
   /* ── Typography ─────────────────────────── */
 
-  --font-display:  "Archivo Black", sans-serif;
-  --font-body:     "Inter", sans-serif;
+  --font-display:  "Bricolage Grotesque", "Archivo Black", sans-serif;
+  --font-body:     "Hanken Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono:     "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Scale — micro / labels */
   --text-2xs:    9px;    /* dense data / chart labels */
