@@ -2,7 +2,7 @@
    MAIN STYLESHEET — Ita Okponung Portfolio
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import 'tokens.css';
 
 /* ── Reset ──────────────────────────────────── */
@@ -2636,6 +2636,175 @@ img {
   line-height: var(--lh-snug, 1.5);
 }
 
+
+/* ============================================
+   HERO — graphite constellation + scope panel
+   (Periscope-inspired dashboard hero)
+   ============================================ */
+
+/* Layering: the brick field sits behind hero content */
+.hero { position: relative; }
+.hero > .inner,
+.hero .credentials-bar { position: relative; z-index: 2; }
+
+/* ── Constellation brick field (background) ── */
+.hero-field {
+  position: absolute; inset: 0; z-index: 0;
+  display: grid; grid-auto-rows: 1fr; gap: 2px; padding: 2px;
+  background: #211f1a; opacity: 0.4; pointer-events: none;
+}
+.hero-field .brick {
+  position: relative;
+  background: linear-gradient(180deg, #322f29, #2a2822 40%, #242219);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 rgba(237,232,221,0.04), inset -1px -1px 0 rgba(0,0,0,0.22);
+}
+.hero-field .glow {
+  position: absolute; inset: 0; border-radius: 2px; opacity: 0;
+  transition: opacity 2s ease;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-accent-2) 40%, #2c2a24),
+    color-mix(in srgb, var(--color-accent-2) 24%, #2c2a24) 55%,
+    color-mix(in srgb, var(--color-accent-2) 12%, #242219));
+}
+.hero-field .brick.lit { box-shadow: 0 0 10px 0 color-mix(in srgb, var(--color-accent-2) 28%, transparent); }
+.hero-field .brick.lit .glow  { opacity: 1; }
+.hero-field .brick.soft .glow { opacity: 0.45; }
+
+.hero-veil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(42,41,38,0.35) 0%, rgba(42,41,38,0.10) 28%, rgba(42,41,38,0.6) 100%),
+    radial-gradient(120% 120% at 28% 42%, transparent 34%, rgba(42,41,38,0.62) 100%);
+}
+
+/* ── Scope panel (replaces status-card) ── */
+.scope-panel {
+  width: 360px;
+  flex-shrink: 0;
+  background: var(--color-well);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(237,232,221,0.08);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.scope-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(237,232,221,0.07);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.scope-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.scope-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 8px var(--color-accent-2);
+  animation: scope-pulse 2.4s ease-in-out infinite;
+}
+@keyframes scope-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ── Radar ── */
+.radar {
+  position: relative; aspect-ratio: 1 / 1; margin: 16px;
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: radial-gradient(circle at center, #26251f 0%, #1d1c18 100%);
+  border: 1px solid rgba(237,232,221,0.08);
+}
+.radar-rings {
+  position: absolute; inset: 0;
+  background: repeating-radial-gradient(circle at center,
+    transparent 0, transparent 13.5%,
+    rgba(216,175,99,0.11) 13.5%, rgba(216,175,99,0.11) 14%);
+}
+.radar-cross {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(216,175,99,0.12) calc(50% - 0.5px), rgba(216,175,99,0.12) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(216,175,99,0.12) calc(50% - 0.5px), rgba(216,175,99,0.12) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.radar-sweep {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 0deg,
+    color-mix(in srgb, var(--color-accent-2) 34%, transparent),
+    transparent 42%);
+  animation: radar-spin 8s linear infinite;
+  transform-origin: center;
+}
+@keyframes radar-spin { to { transform: rotate(360deg); } }
+.radar-blip {
+  position: absolute; left: var(--x); top: var(--y);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent-2) 70%, transparent);
+  transform: translate(-50%, -50%);
+  animation: radar-blip-fade 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes radar-blip-fade { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+.radar-core {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+  border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--color-text-primary); opacity: 0.5;
+}
+.radar-tag {
+  position: absolute; left: 12px; bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── KPI tiles ── */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(237,232,221,0.07);
+}
+.kpi {
+  padding: 14px 14px 16px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.kpi + .kpi { border-left: 1px solid rgba(237,232,221,0.07); }
+.kpi-num {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 26px; letter-spacing: -0.02em; line-height: 1;
+  color: var(--color-text-primary);
+}
+.kpi-lab {
+  font-size: 10.5px; color: var(--color-text-secondary); line-height: 1.3;
+}
+.kpi-meter {
+  position: relative; height: 3px; border-radius: 2px;
+  background: rgba(237,232,221,0.08); overflow: hidden; margin-top: 2px;
+}
+.kpi-meter::after {
+  content: ""; position: absolute; inset: 0 auto 0 0;
+  width: var(--v, 50%); border-radius: 2px;
+  background: var(--color-accent-2);
+}
+
+.scope-role {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(237,232,221,0.07);
+}
+.scope-tags {
+  padding: 12px 16px 14px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  border-top: 1px solid rgba(237,232,221,0.07);
+}
+
+@media (max-width: 1100px) {
+  .scope-panel { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-field .glow { transition: none; }
+  .radar-sweep, .radar-blip, .scope-live-dot { animation: none; }
+  .radar-sweep { opacity: 0.5; }
+}
 
 /* Embedded YouTube video inside a blog post (16:9) */
 .blog-video {
